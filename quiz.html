@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>How Well Do You Know Me?</title>
+
+  <style>
+    :root{
+      --accent: #A78BFA;        /* pastel purple */
+      --accent-dark: #8B5CF6;
+      --bg1: #F6F0FF;           /* very light lilac */
+      --bg2: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --card: rgba(255,255,255,0.92);
+      --border: rgba(167,139,250,0.35);
+    }
+
+    *{ box-sizing: border-box; }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      overflow:hidden;
+      padding: 20px;
+    }
+
+    .card{
+      width: 560px;
+      max-width: 92vw;
+      background: var(--card);
+      backdrop-filter: blur(6px);
+      padding: 28px;
+      border-radius: 18px;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.12);
+      text-align:center;
+      position: relative;
+      z-index: 2;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    h1{
+      margin: 2px 0 6px;
+      font-size: 28px;
+      letter-spacing: 0.2px;
+    }
+
+    .subtitle{
+      color: var(--muted);
+      margin: 0 0 14px;
+      font-size: 14px;
+    }
+
+    .pill{
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(167,139,250,0.14);
+      border: 1px solid var(--border);
+      color: #4B5563;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .question{
+      font-size: 20px;
+      margin: 14px 0 12px;
+      line-height: 1.3;
+    }
+
+    #answers{
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    #answers button{
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 14px;
+      background: white;
+      color: var(--text);
+      font-size: 16px;
+      cursor:pointer;
+      transition: transform 0.06s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+      text-align: left;
+    }
+
+    #answers button:hover{
+      border-color: var(--border);
+      box-shadow: 0 10px 24px rgba(167,139,250,0.16);
+      transform: translateY(-1px);
+    }
+
+    #answers button:active{
+      transform: translateY(0px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+
+    .feedback{
+      margin-top: 14px;
+      font-weight: 700;
+      min-height: 22px;
+      font-size: 14px;
+    }
+
+    .meta{
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .voucher{
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(167,139,250,0.10);
+      border: 1px dashed var(--border);
+      display: none;
+      text-align: left;
+    }
+
+    .voucher h2{ margin: 0 0 8px; font-size: 18px; }
+    .voucher p{ margin: 6px 0; color: #374151; }
+
+    .try-again{
+      display:none;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(0,0,0,0.06);
+      text-align: center;
+    }
+
+    .btn{
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:hover{ background: var(--accent-dark); }
+
+    /* Floating hearts */
+    .heart{
+      position: absolute;
+      color: rgba(167,139,250,0.35);
+      font-size: 22px;
+      animation: floatUp linear forwards;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(20px) scale(0.9); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>How Well Do You Know Me? </h1>
+    <p class="subtitle">No pressure… but your prize depends on it.</p>
+
+    <div class="pill" id="pill">Score: 0/3 • Question 1/3</div>
+
+    <div class="question" id="question"></div>
+    <div id="answers"></div>
+
+    <div class="feedback" id="feedback"></div>
+    <div class="meta" id="meta"></div>
+
+    <div class="voucher" id="voucher">
+      <h2>You unlocked the gift!</h2>
+      <p><strong>Redeem for:</strong> One Valentine’s gift (given to you in-person by me)</p>
+      <p>Show this screen as proof 😌</p>
+    </div>
+
+    <div class="try-again" id="tryAgain">
+      <div style="font-weight:800;">No gift unlocked 😭</div>
+      <div style="color:#6B7280; margin-top:6px;">You need at least 2/3 correct. Try again!</div>
+      <button class="btn" id="restartBtn">Restart Quiz</button>
+    </div>
+  </div>
+
+  <script>
+    const quiz = [
+      {
+        question: "Where was our first date?",
+        answers: ["Sushi Sashimi", "Xmas market", "Gogo Pocha", "Battersea Power Station"],
+        correct: 2
+      },
+      {
+        question: "What's my favourite fruit?",
+        answers: ["Mango", "Grape", "Pomelo", "Watermelon"],
+        correct: 3
+      },
+      {
+        question: "What's my MBTI?",
+        answers: ["INTJ", "ENFP", "ESFJ", "ISTP"],
+        correct: 1
+      }
+    ];
+
+    const PASS_SCORE = 2; // ✅ must get at least 2/3 to unlock gift
+
+    let current = 0;
+    let score = 0;
+
+    const pillEl = document.getElementById("pill");
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const feedbackEl = document.getElementById("feedback");
+    const metaEl = document.getElementById("meta");
+    const voucherEl = document.getElementById("voucher");
+    const tryAgainEl = document.getElementById("tryAgain");
+    const restartBtn = document.getElementById("restartBtn");
+
+    function updateTop(){
+      pillEl.textContent = `Score: ${score}/${quiz.length} • Question ${Math.min(current+1, quiz.length)}/${quiz.length}`;
+    }
+
+    function loadQuestion(){
+      feedbackEl.textContent = "";
+      metaEl.textContent = "";
+      updateTop();
+
+      const q = quiz[current];
+      questionEl.textContent = q.question;
+
+      answersEl.innerHTML = "";
+      q.answers.forEach((a, idx) => {
+        const btn = document.createElement("button");
+        btn.textContent = a;
+        btn.onclick = () => check(idx);
+        answersEl.appendChild(btn);
+      });
+    }
+
+    function check(idx){
+      // prevent double clicks
+      [...answersEl.querySelectorAll("button")].forEach(b => b.disabled = true);
+
+      const q = quiz[current];
+      if(idx === q.correct){
+        score++;
+        feedbackEl.textContent = "✅ Correct!";
+      } else {
+        feedbackEl.textContent = "❌ Not quite.";
+      }
+
+      current++;
+      setTimeout(() => {
+        if(current < quiz.length) loadQuestion();
+        else finish();
+      }, 550);
+    }
+
+    function finish(){
+      questionEl.textContent = "Quiz Complete!";
+      answersEl.innerHTML = "";
+      metaEl.textContent = `Final score: ${score}/${quiz.length}`;
+      pillEl.textContent = `Final score: ${score}/${quiz.length}`;
+
+      if(score >= PASS_SCORE){
+        voucherEl.style.display = "block";
+        tryAgainEl.style.display = "none";
+        feedbackEl.textContent = "🩷 You passed.";
+      } else {
+        voucherEl.style.display = "none";
+        tryAgainEl.style.display = "block";
+        feedbackEl.textContent = " :( You didn’t unlock it.";
+      }
+    }
+
+    function restart(){
+      current = 0;
+      score = 0;
+      voucherEl.style.display = "none";
+      tryAgainEl.style.display = "none";
+      loadQuestion();
+    }
+
+    restartBtn.addEventListener("click", restart);
+
+    // Floating hearts (kept, but pastel)
+    function spawnHeart(){
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = Math.random() < 0.5 ? "💜" : "🩷";
+      heart.style.left = (Math.random() * 100) + "vw";
+      heart.style.bottom = "-30px";
+      heart.style.fontSize = (14 + Math.random() * 22) + "px";
+      heart.style.animationDuration = (7 + Math.random() * 7) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 14000);
+    }
+    setInterval(spawnHeart, 450);
+
+    loadQuestion();
+  </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Valentine’s Quiz 💜</title>
+
+  <style>
+    :root{
+      --accent: #A78BFA;        /* pastel purple */
+      --accent-dark: #8B5CF6;
+      --bg1: #F6F0FF;           /* very light lilac */
+      --bg2: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --card: rgba(255,255,255,0.92);
+      --border: rgba(167,139,250,0.35);
+    }
+
+    *{ box-sizing: border-box; }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      overflow:hidden;
+      padding: 20px;
+    }
+
+    .card{
+      width: 560px;
+      max-width: 92vw;
+      background: var(--card);
+      backdrop-filter: blur(6px);
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.12);
+      text-align:center;
+      position: relative;
+      z-index: 2;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    h1{
+      margin: 2px 0 10px;
+      font-size: 30px;
+      letter-spacing: 0.2px;
+    }
+
+    .subtitle{
+      color: var(--muted);
+      margin: 0 auto 18px;
+      font-size: 14px;
+      max-width: 44ch;
+      line-height: 1.5;
+    }
+
+    .pill{
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(167,139,250,0.14);
+      border: 1px solid var(--border);
+      color: #4B5563;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--accent);
+      color: white;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 16px;
+      box-shadow: 0 10px 24px rgba(167,139,250,0.25);
+      transition: transform 0.06s ease, background 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover{
+      background: var(--accent-dark);
+      box-shadow: 0 14px 30px rgba(139,92,246,0.25);
+      transform: translateY(-1px);
+    }
+
+    .btn:active{ transform: translateY(0px); }
+
+    .small{
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    /* Floating hearts */
+    .heart{
+      position: absolute;
+      color: rgba(167,139,250,0.35);
+      font-size: 22px;
+      animation: floatUp linear forwards;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(20px) scale(0.9); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="pill">Valentine’s Edition ❤️</div>
+
+    <h1>Valentine’s Quiz</h1>
+    <p class="subtitle">
+      A short quiz to test your knowledge.
+      Pass it… and you might unlock a gift :)
+    </p>
+
+    <a class="btn" href="quiz.html" aria-label="Start the quiz">
+      Start the quiz → 
+    </a>
+
+    <div class="small">
+      Good luck
+    </div>
+  </div>
+
+  <script>
+    // Floating hearts (pastel)
+    function spawnHeart(){
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = Math.random() < 0.5 ? "💜" : "🩷";
+      heart.style.left = (Math.random() * 100) + "vw";
+      heart.style.bottom = "-30px";
+      heart.style.fontSize = (14 + Math.random() * 22) + "px";
+      heart.style.animationDuration = (7 + Math.random() * 7) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 14000);
+    }
+    setInterval(spawnHeart, 450);
+  </script>
+</body>
+</html>
